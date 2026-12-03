@@ -629,9 +629,6 @@ func StartServer(localPort int, serverAddr string, serverPort int, token string,
 	if serverAddr != "" && remotePort > 0 {
 		AddLog(fmt.Sprintf("Initiating FRP tunnel to VPS %s:%d -> RemotePort %d", serverAddr, serverPort, remotePort))
 		common := &v1.ClientCommonConfig{}
-		muxOff := false
-		common.Transport.TCPMux = &muxOff
-		common.Transport.PoolCount = 50
 		common.Complete()
 		common.ServerAddr = serverAddr
 		common.ServerPort = serverPort
